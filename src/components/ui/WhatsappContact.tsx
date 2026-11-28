@@ -6,6 +6,7 @@ import {
   whatsappContacts,
   whatsappMessage,
 } from "@/lib/constants/landing-page";
+import { WhatsappContactAvatar } from "@/components/ui/WhatsappContactAvatar";
 
 export function WhatsappContact({
   label = "Falar pelo WhatsApp",
@@ -69,8 +70,11 @@ export function WhatsappContact({
             target="_blank"
             rel="noreferrer"
           >
-            <span>{contact.label}</span>
-            <strong>{contact.number}</strong>
+            <WhatsappContactAvatar src={contact.image} />
+            <span className="whatsapp-option-copy">
+              <span>{contact.label}</span>
+              <strong>{contact.number}</strong>
+            </span>
           </a>
         ))}
       </div>
